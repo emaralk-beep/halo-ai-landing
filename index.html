@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halo AI — Let Halo handle your queue</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; color: #1a1a18; background: #fafaf8; line-height: 1; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 0 2rem; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid #e8e8e3; margin-bottom: 5rem; }
+  .logo { font-family: 'Instrument Serif', serif; font-size: 20px; color: #1a1a18; display: flex; align-items: center; gap: 8px; }
+  .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: #2D7A5F; display: inline-block; }
+  .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+  .nav-link { font-size: 13px; color: #888; cursor: pointer; }
+  .nav-btn { font-size: 13px; color: #1a1a18; background: none; border: 1px solid #d8d8d3; border-radius: 6px; padding: 7px 16px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+  .hero { padding-bottom: 5rem; }
+  .badge { display: inline-flex; align-items: center; gap: 7px; background: #eef7f2; border: 1px solid #c5e8d5; border-radius: 100px; padding: 5px 14px; font-size: 12px; color: #2D7A5F; margin-bottom: 2rem; font-weight: 500; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #2D7A5F; display: inline-block; }
+  h1 { font-family: 'Instrument Serif', serif; font-size: 48px; line-height: 1.1; letter-spacing: -0.5px; margin-bottom: 1.5rem; max-width: 580px; color: #0f0f0d; }
+  h1 em { font-style: italic; color: #2D7A5F; }
+  .sub { font-size: 17px; color: #666; line-height: 1.7; max-width: 460px; margin-bottom: 2.5rem; font-weight: 300; }
+  .cta-wrap { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: #1a1a18; color: #fafaf8; border: none; border-radius: 8px; padding: 14px 28px; font-size: 15px; font-family: 'DM Sans', sans-serif; font-weight: 500; cursor: pointer; letter-spacing: -0.2px; transition: opacity 0.15s; }
+  .btn-primary:hover { opacity: 0.85; }
+  .note { font-size: 13px; color: #aaa; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #e8e8e3; border: 1px solid #e8e8e3; border-radius: 16px; overflow: hidden; margin-bottom: 6rem; }
+  .stat { background: #fff; padding: 2rem 1.5rem; text-align: center; }
+  .stat-n { font-family: 'Instrument Serif', serif; font-size: 36px; letter-spacing: -0.5px; margin-bottom: 6px; color: #0f0f0d; }
+  .stat-l { font-size: 12px; color: #888; line-height: 1.5; }
+
+  .sec { margin-bottom: 6rem; }
+  .sec-tag { font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: #aaa; margin-bottom: 1rem; }
+  h2 { font-family: 'Instrument Serif', serif; font-size: 32px; letter-spacing: -0.3px; margin-bottom: 2.5rem; line-height: 1.2; color: #0f0f0d; }
+
+  .steps { border-top: 1px solid #e8e8e3; }
+  .step { display: grid; grid-template-columns: 52px 1fr; gap: 1.5rem; padding: 2rem 0; border-bottom: 1px solid #e8e8e3; align-items: start; }
+  .step-n { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #999; flex-shrink: 0; font-family: 'Instrument Serif', serif; margin-top: 2px; background: #fff; }
+  .step-t { font-size: 16px; font-weight: 500; margin-bottom: 7px; line-height: 1.3; color: #0f0f0d; }
+  .step-b { font-size: 14px; color: #666; line-height: 1.7; }
+
+  .icp { border: 1px solid #e8e8e3; border-radius: 16px; overflow: hidden; }
+  .icp-row { display: flex; align-items: flex-start; gap: 14px; padding: 1.25rem 1.75rem; border-bottom: 1px solid #e8e8e3; font-size: 14px; color: #555; line-height: 1.6; background: #fff; }
+  .icp-row:last-child { border-bottom: none; }
+  .icp-row:hover { background: #f8f8f6; }
+  .check { color: #2D7A5F; font-weight: 600; flex-shrink: 0; margin-top: 1px; font-size: 15px; }
+
+  .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 0; }
+  .tool-card { background: #fff; border: 1px solid #e8e8e3; border-radius: 10px; padding: 1.25rem; }
+  .tool-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; color: #0f0f0d; }
+  .tool-desc { font-size: 12px; color: #888; line-height: 1.5; }
+
+  .quote { background: #eef7f2; border-radius: 16px; padding: 2.5rem; margin-bottom: 6rem; border-left: 3px solid #2D7A5F; }
+  .quote-text { font-family: 'Instrument Serif', serif; font-size: 20px; line-height: 1.5; color: #0f0f0d; margin-bottom: 1rem; font-style: italic; }
+  .quote-attr { font-size: 13px; color: #888; }
+
+  .footer { border-top: 1px solid #e8e8e3; padding: 4rem 0; text-align: center; }
+  .footer-t { font-family: 'Instrument Serif', serif; font-size: 32px; margin-bottom: 0.5rem; color: #0f0f0d; letter-spacing: -0.3px; }
+  .footer-sub { font-size: 15px; color: #888; margin-bottom: 2rem; font-weight: 300; }
+  .footer-note { font-size: 12px; color: #bbb; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <div class="logo"><span class="logo-dot"></span> Halo</div>
+    <div class="nav-right">
+      <span class="nav-link">Sign in</span>
+      <button class="nav-btn">Book a demo</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="badge"><span class="badge-dot"></span> Now in early access</div>
+    <h1>Your support team is drowning in repetitive tickets. <em>Automate 40% of them — without hiring anyone new.</em></h1>
+    <p class="sub">Halo is an AI support assistant for small B2B SaaS teams — it handles your repetitive tickets automatically, so your team can focus on the conversations that actually need them.</p>
+    <div class="cta-wrap">
+      <button class="btn-primary">Let Halo handle your queue for free</button>
+      <span class="note">No setup fees. No credit card required.</span>
+    </div>
+  </section>
+
+  <div style="margin-bottom:5rem;border-radius:16px;background:#f5f4f0;padding:1.5rem;overflow:hidden">
+    <div style="background:#fff;border-radius:10px;border:1px solid #e0dfd9;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08)">
+
+      <div style="display:grid;grid-template-columns:140px 1fr;min-height:360px">
+        <div style="background:#faf9f5;border-right:1px solid #e8e7e1;padding:1.25rem 0">
+          <div style="font-family:'Instrument Serif',serif;font-size:16px;color:#0f0f0d;padding:0 1.25rem 1.25rem;border-bottom:1px solid #e8e7e1;margin-bottom:.75rem;display:flex;align-items:center;gap:6px">
+            <span style="width:7px;height:7px;border-radius:50%;background:#2D7A5F;display:inline-block"></span> Halo
+          </div>
+          <div style="padding:.6rem 1.25rem;font-size:12px;color:#0f0f0d;background:#eeeee9;font-weight:500;display:flex;align-items:center;gap:8px">
+            Queue <span id="qbadge" style="background:#2D7A5F;color:#fff;font-size:10px;padding:2px 6px;border-radius:100px;margin-left:auto">4</span>
+          </div>
+          <div style="padding:.6rem 1.25rem;font-size:12px;color:#888">Resolved</div>
+          <div style="padding:.6rem 1.25rem;font-size:12px;color:#888">Analytics</div>
+          <div style="padding:.6rem 1.25rem;font-size:12px;color:#888">Settings</div>
+        </div>
+        <div style="padding:1.25rem;background:#fff">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+            <div>
+              <div style="font-size:13px;font-weight:500;color:#0f0f0d">Incoming queue</div>
+              <div style="font-size:11px;color:#aaa;margin-top:2px">Halo is handling repetitive tickets automatically</div>
+            </div>
+            <div style="font-size:11px;color:#aaa">Handled today: <span id="hcount" style="color:#2D7A5F;font-weight:500">12</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem">
+            <div style="background:#f8f7f3;border-radius:8px;padding:.75rem;text-align:center">
+              <div style="font-family:'Instrument Serif',serif;font-size:20px;color:#2D7A5F">41%</div>
+              <div style="font-size:10px;color:#aaa;margin-top:3px">auto-resolved</div>
+            </div>
+            <div style="background:#f8f7f3;border-radius:8px;padding:.75rem;text-align:center">
+              <div style="font-family:'Instrument Serif',serif;font-size:20px;color:#0f0f0d">2.4h</div>
+              <div style="font-size:10px;color:#aaa;margin-top:3px">avg response</div>
+            </div>
+            <div style="background:#f8f7f3;border-radius:8px;padding:.75rem;text-align:center">
+              <div style="font-family:'Instrument Serif',serif;font-size:20px;color:#2D7A5F">6.2h</div>
+              <div style="font-size:10px;color:#aaa;margin-top:3px">saved today</div>
+            </div>
+          </div>
+          <div id="ticketlist" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .hticket{border:1px solid #e8e7e1;border-radius:8px;padding:.7rem 1rem;display:flex;align-items:center;gap:10px;transition:all 0.4s ease;background:#fff}
+    .hticket.resolving{border-color:#c5e8d5;background:#f0faf5}
+    .hticket.resolved{border-color:#c5e8d5;background:#eef7f2;opacity:0.65}
+    .htag{font-size:10px;padding:2px 8px;border-radius:100px;flex-shrink:0;font-weight:500}
+    .htag-p{background:#f3f4f6;color:#6b7280}
+    .htag-r{background:#eef7f2;color:#2D7A5F}
+    .htag-n{background:#fff3cd;color:#856404}
+    .htyping{display:none;align-items:center;gap:4px;font-size:10px;color:#2D7A5F;flex-shrink:0}
+    .htyping.on{display:flex}
+    .tdot{width:4px;height:4px;border-radius:50%;background:#2D7A5F;animation:tb 0.8s infinite}
+    .tdot:nth-child(2){animation-delay:0.15s}
+    .tdot:nth-child(3){animation-delay:0.3s}
+    @keyframes tb{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+    .hcheck{display:none;color:#2D7A5F;font-size:13px;flex-shrink:0}
+    .hcheck.on{display:block}
+    .havatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0}
+  </style>
+
+  <script>
+  (function(){
+    var tickets=[
+      {id:'ht1',initials:'JM',bg:'#dbeafe',fg:'#1d4ed8',from:'James M. · 2 min ago',text:"How do I reset my password? I can't find the option",auto:true},
+      {id:'ht2',initials:'SR',bg:'#ede9fe',fg:'#6d28d9',from:'Sarah R. · 5 min ago',text:'Can I upgrade my plan mid-month? How does billing work?',auto:true},
+      {id:'ht3',initials:'DK',bg:'#ffedd5',fg:'#c2410c',from:'David K. · 8 min ago',text:"We're getting a critical bug — users can't log in",auto:false},
+      {id:'ht4',initials:'AL',bg:'#fce7f3',fg:'#be185d',from:'Amy L. · 12 min ago',text:'Where can I find my invoices and download as PDF?',auto:true}
+    ];
+    function render(){
+      var list=document.getElementById('ticketlist');
+      list.innerHTML='';
+      tickets.forEach(function(t){
+        var div=document.createElement('div');
+        div.className='hticket';
+        div.id=t.id;
+        div.innerHTML='<div class="havatar" style="background:'+t.bg+';color:'+t.fg+'">'+t.initials+'</div>'
+          +'<div style="flex:1;min-width:0"><div style="font-size:11px;color:#888;margin-bottom:2px">'+t.from+'</div>'
+          +'<div style="font-size:12px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+t.text+'</div></div>'
+          +(t.auto?'<div class="htyping" id="'+t.id+'-typing"><span>Halo</span><div style="display:flex;gap:3px"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div></div>':'')
+          +(t.auto?'<div class="hcheck" id="'+t.id+'-check">✓</div>':'')
+          +'<span class="htag '+(t.auto?'htag-p':'htag-n')+'" id="'+t.id+'-tag">'+(t.auto?'pending':'needs you')+'</span>';
+        list.appendChild(div);
+      });
+    }
+    function resolveOne(id,delay){
+      setTimeout(function(){
+        var el=document.getElementById(id);
+        var typing=document.getElementById(id+'-typing');
+        var check=document.getElementById(id+'-check');
+        var tag=document.getElementById(id+'-tag');
+        if(!el)return;
+        typing.classList.add('on');
+        tag.style.display='none';
+        el.classList.add('resolving');
+        setTimeout(function(){
+          typing.classList.remove('on');
+          check.classList.add('on');
+          tag.style.display='';
+          tag.textContent='resolved';
+          tag.className='htag htag-r';
+          el.classList.remove('resolving');
+          el.classList.add('resolved');
+          var h=parseInt(document.getElementById('hcount').textContent);
+          document.getElementById('hcount').textContent=h+1;
+          var q=parseInt(document.getElementById('qbadge').textContent);
+          if(q>1)document.getElementById('qbadge').textContent=q-1;
+        },1800);
+      },delay);
+    }
+    function runCycle(){
+      render();
+      document.getElementById('qbadge').textContent='4';
+      resolveOne('ht1',800);
+      resolveOne('ht2',2800);
+      resolveOne('ht4',4800);
+    }
+    runCycle();
+    setInterval(runCycle,9500);
+  })();
+  </script>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-n">40%</div>
+      <div class="stat-l">of tickets handled automatically</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">48h</div>
+      <div class="stat-l">to go live on your current setup</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">130h</div>
+      <div class="stat-l">saved per month on average</div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <p class="sec-tag">How it works</p>
+    <h2>Simple enough that you won't need a guide</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div>
+          <p class="step-t">Connect your inbox or helpdesk</p>
+          <p class="step-b">Works with Gmail, Freshdesk, and other lightweight tools your team already uses. No complex setup, no IT involvement.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <p class="step-t">Halo learns your support patterns</p>
+          <p class="step-b">Within 48 hours, Halo understands which questions come up repeatedly and how your team typically responds to them.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div>
+          <p class="step-t">Routine tickets get handled. You focus on the rest.</p>
+          <p class="step-b">Onboarding questions, billing queries, how-to requests — Halo takes care of them. Your team only sees what actually needs a human.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <p class="sec-tag">Who it's for</p>
+    <h2>Built for teams that are growing faster than their inbox</h2>
+    <div class="icp">
+      <div class="icp-row"><span class="check">✓</span> You're a B2B SaaS team of 10–50 people and support is handled by 1–3 people</div>
+      <div class="icp-row"><span class="check">✓</span> You're using Gmail, Freshdesk, or a basic helpdesk — not an enterprise tool</div>
+      <div class="icp-row"><span class="check">✓</span> The same onboarding, billing, and how-to questions keep coming in every week</div>
+      <div class="icp-row"><span class="check">✓</span> Response times are creeping up and you can't justify hiring yet</div>
+      <div class="icp-row"><span class="check">✓</span> You want AI on your support without a 6-month implementation project</div>
+    </div>
+  </section>
+
+  <div class="quote">
+    <p class="quote-text">"We went from responding to the same 10 questions every day to only handling the ones that actually need us. It took less than two days to set up."</p>
+    <p class="quote-attr">— Head of Customer Success, early-stage B2B SaaS</p>
+  </div>
+
+  <section class="sec">
+    <p class="sec-tag">Integrations</p>
+    <h2>Works with the tools small teams actually use</h2>
+    <div class="tools">
+      <div class="tool-card">
+        <div class="tool-name">Gmail</div>
+        <div class="tool-desc">Handle support directly from your inbox</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Freshdesk</div>
+        <div class="tool-desc">Layer AI on top of your existing tickets</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Notion</div>
+        <div class="tool-desc">Pull answers from your existing docs</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Slack</div>
+        <div class="tool-desc">Get notified when a ticket needs you</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p class="footer-t">Give your team their time back.</p>
+    <p class="footer-sub">Start free. No credit card. No commitment.</p>
+    <div>
+      <button class="btn-primary">Let Halo handle your queue for free</button>
+      <p class="footer-note">No setup fees. No credit card required.</p>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
